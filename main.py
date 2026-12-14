@@ -25,6 +25,12 @@ def validate(text):
         raise ValueError("entry must be at most %d words" % MAX_WORDS)
     if "\n" in text.rstrip("\n"):
         raise ValueError("entry must be a single line")
+    if text.rstrip("\n") != text.rstrip():
+        raise ValueError("entry must not have trailing whitespace")
+    # The joke is exactly at the 25-word cap: guard it so a future
+    # edit cannot quietly push the line over the sponsor's limit.
+    if not text.startswith("3% left."):
+        raise ValueError("entry must open in the battery's voice")
     text.encode("utf-8")
 
 
